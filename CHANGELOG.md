@@ -5,7 +5,8 @@ All notable changes to Font Subsetter / フォント軽量化 are documented her
 ## Unreleased
 
 ### Changed
-- Move the existing build disclosure to the end of Help while preserving smartphone footer hiding, functional bottom navigation, and native keyboard disclosure activation.
+- Remove the header version and large intro title. Show a shorter lead and hide the local-processing badge on phones.
+- Show version, UTC build time, and license information in the final Help disclosure. Align the desktop footer with Large Print Tiler while retaining mobile navigation.
 
 ## [1.0.3] - 2026-10-11
 

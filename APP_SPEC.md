@@ -173,7 +173,7 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 
 - Japanese / English in one HTML file.
 - The header language button shows the target language: `EN` in Japanese and `JA` in English. Its accessible name and matching tooltip are `英語に切り替え` / `Switch to Japanese`.
-- The header version is `v` followed by the numeric `app.config.json` version (`vx.x.x`). Preserve existing responsive visibility and the `完全ローカル処理` / `Fully local processing` badge.
+- No version badge in the header. Keep an accessible page heading, with a short visible lead. Show the local-processing shield only above the 600 px phone breakpoint.
 - Desktop: workflow sections visible on one page.
 - Smartphone: Fonts / Characters / Output bottom navigation.
 - Coverage does not rely on color alone; counts and concrete code points are present.
@@ -244,4 +244,4 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 
 ## Build information in Help
 
-Keep the original localized build disclosure as the final item in the scrollable Help body, not on the main page. It remains available at desktop and smartphone widths; the informational footer stays hidden at the existing 600px breakpoint. Preserve the functional bottom navigation, keyboard disclosure activation, native dismissal, and reachable final build value on short screens.
+Keep the localized About this app disclosure as the final item in the scrollable Help body, with version, UTC build time, the MIT license, and third-party notices. The desktop footer shows version, MIT License, and a GitHub link. It remains available at desktop and smartphone widths; the informational footer stays hidden at the existing 600px breakpoint. Preserve the functional bottom navigation, keyboard disclosure activation, native dismissal, and reachable final build value on short screens.

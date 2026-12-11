@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, font inspection, charact
 
 ## Features
 
-The header language button shows its target (`EN` / `JA`) with a localized accessible name and tooltip. The version is displayed as `v1.0.1`, and the privacy badge reads “Fully local processing”.
+The header language button shows its target (`EN` / `JA`) with a localized accessible name and tooltip. The version is shown in Help → About this app and in the desktop footer. The footer and “Fully local processing” badge are hidden at 600 px and below. About this app includes the UTC build time and license information.
 
 - **Collect the characters your site really uses** — Enter text directly, select Japanese presets, or add local TXT / MD / CSV / JSON / YAML / HTML / CSS / JS / TS / XML / SVG files.
 - **See missing characters before export** — Coverage is checked from each font's `cmap`, with concrete missing characters and Unicode code points instead of relying on browser fallback rendering.

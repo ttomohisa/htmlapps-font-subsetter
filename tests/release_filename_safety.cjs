@@ -8,6 +8,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
+const version = 'v' + require('../app.config.json').version;
 const name = `BK "quoted" & <notes> [Regular] 'single'.ttf`;
 
 async function checkFilename(page) {
@@ -38,7 +39,7 @@ async function main() {
       await context.route(/^https?:/, route => { requests.push(route.request().url()); return route.abort(); });
       try {
         await page.goto(pathToFileURL(path.join(root, 'dist', variant)).href);
-        await page.waitForFunction(() => document.querySelector('#versionBadge')?.textContent === 'v1.0.0');
+        await page.waitForFunction(expected => document.querySelector('#footerVersion')?.textContent === expected, version);
         assert.equal(await page.locator('#createFontButton').isDisabled(), true);
         await page.setInputFiles('#fontFileInput', { name, mimeType: 'font/ttf',
           buffer: await fs.readFile(path.join(root, 'test-data/fonts/BKTest-Regular.ttf')) });

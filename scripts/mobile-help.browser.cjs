@@ -27,7 +27,12 @@ async function main() {
             await page.locator('#helpButton').waitFor();
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
-            assert.ok(await page.locator('.local-badge').evaluate(el => {
+            assert.equal(await page.locator('.local-badge').isVisible(), width > 600, label + ': desktop-only privacy badge');
+            assert.equal(await page.locator('.brand-meta').isVisible(), width > 600, label + ': no secondary header copy on phones');
+            assert.equal(await page.locator('#versionBadge').count(), 0, label);
+            assert.equal(await page.locator('h1.sr-only').evaluate(el => el.getBoundingClientRect().width), 1, label);
+            assert.equal(await page.locator('[data-i18n="lead"]').innerText(), language === 'ja' ? '必要な文字だけを残したWOFF2フォントを作れます。' : 'Create a WOFF2 font with just the characters you use.', label);
+            if (width > 600) assert.ok(await page.locator('.local-badge').evaluate(el => {
               const box = el.getBoundingClientRect();
               const range = document.createRange();
               range.selectNodeContents(el.querySelector('[data-i18n="localBadge"]'));
@@ -45,18 +50,18 @@ async function main() {
             assert.ok(await body.evaluate(el => el.lastElementChild.matches('details.build-details')), label);
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
-            for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
+            for (const id of ['buildVersion', 'builtAt', 'appLicenseText', 'footerVersion', 'thirdPartyNoticesLink']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector).locator(':scope > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
-              assert.notEqual(await page.locator('#buildVersion').innerText(), '—', label);
-              assert.notEqual(await page.locator('#builtAt').innerText(), '—', label);
+              assert.equal(await page.locator('#buildVersion').innerText(), await page.locator('#footerVersion').textContent(), label);
+              assert.match(await page.locator('#builtAt').innerText(), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/, label);
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#dependencyCount');
+            const finalItem = page.locator('#thirdPartyNoticesLink');
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
             assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': Help width');

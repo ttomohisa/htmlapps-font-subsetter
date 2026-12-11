@@ -65,8 +65,9 @@ function checkHeader(app, language) {
   const label = language === 'ja' ? '英語に切り替え' : 'Switch to Japanese';
   assert.equal(button.getAttribute('aria-label'), label);
   assert.equal(button.title, label);
-  assert.equal(app.element('#versionBadge').textContent, `v${config.version}`);
-  assert.match(app.element('#versionBadge').textContent, /^v\d+\.\d+\.\d+$/);
+  assert.equal(app.element('#footerVersion').textContent, `v${config.version}`);
+  assert.match(app.element('#footerVersion').textContent, /^v\d+\.\d+\.\d+$/);
+  assert.equal(app.element('#buildVersion').textContent, `v${config.version}`);
   const badge = app.attributed.find(el => el.dataset.i18n === 'localBadge');
   assert.ok(badge, 'local-processing badge exists');
   assert.equal(badge.textContent, language === 'ja' ? '完全ローカル処理' : 'Fully local processing');
@@ -90,7 +91,8 @@ for (const language of ['ja', 'en']) {
     checkHeader(app, language === 'ja' ? 'en' : 'ja');
   });
 }
-test('header and release config use the requested one-step patch version', () => {
-  assert.equal(config.version, '1.0.3');
-  assert.match(source, /id="versionBadge">v1\.0\.3<\/span>/);
+test('header carries no version and the intro keeps only a visible lead', () => {
+  assert.doesNotMatch(source, /versionBadge|version-badge/);
+  assert.match(source, /<h1 [^>]*class="sr-only"[^>]*>/);
+  assert.match(source, /<p data-i18n="lead">[^<]+<\/p>/);
 });

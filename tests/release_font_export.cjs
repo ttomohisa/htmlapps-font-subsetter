@@ -6,6 +6,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
+const version = 'v' + require('../app.config.json').version;
 
 async function main() {
   const browser = await chromium.launch({ headless: true,
@@ -21,7 +22,7 @@ async function main() {
       await context.route(/^https?:/, route => { requests.push(route.request().url()); return route.abort(); });
       try {
         await page.goto(pathToFileURL(path.join(root, 'dist', variant)).href);
-        await page.waitForFunction(() => document.querySelector('#versionBadge')?.textContent === 'v1.0.0');
+        await page.waitForFunction(expected => document.querySelector('#footerVersion')?.textContent === expected, version);
         await page.setInputFiles('#fontFileInput', ['Regular', 'Bold'].map(style =>
           path.join(root, `test-data/fonts/BKTest-${style}.ttf`)));
         await page.waitForFunction(() => document.querySelector('#summaryReady')?.textContent.trim() === '2 / 2');
