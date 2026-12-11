@@ -5,6 +5,7 @@ All notable changes to Font Subsetter / フォント軽量化 are documented her
 ## Unreleased
 
 ### Changed
+- Collapse the font picker after files are added, showing the checked count. Use a downward arrow, omit drag instructions on phones, and simplify frames inside the font list.
 - Remove the header version and large intro title. Show a shorter lead and hide the local-processing badge on phones.
 - Show version, UTC build time, and license information in the final Help disclosure. Align the desktop footer with Large Print Tiler while retaining mobile navigation.
 

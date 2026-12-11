@@ -44,7 +44,27 @@ async function main() {
             assert.equal(await page.locator('.app-mobile-bottom-bar').isVisible(), width <= 600, label + ': functional navigation preserved');
 
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ': page width');
+            const drop = page.locator('#fontDropZone');
+            assert.equal(await drop.locator('.drop-title').isVisible(), width > 600, label + ': drag copy desktop only');
+            const initialHeight = (await drop.boundingBox()).height;
+            assert.ok(await drop.locator('.drop-icon path').count() > 0, label + ': down-arrow icon exists');
 
+
+            if ([320, 1360].includes(width) && language === 'ja') {
+              const picker = page.locator('#selectFontsButton');
+              const [chooser] = await Promise.all([page.waitForEvent('filechooser'), picker.click()]);
+              assert.equal(await chooser.element().getAttribute('id'), 'fontFileInput');
+              await chooser.setFiles(path.resolve(__dirname, '..', 'tests/fixtures/synthetic-cmap12-nonzero.ttf'));
+              await page.waitForFunction(() => document.querySelector('#fontDropReady')?.textContent === '1 / 1');
+              const loadedHeight = (await drop.boundingBox()).height;
+              assert.ok(loadedHeight < initialHeight - 18 && loadedHeight < 88, label + ': compact pane after load');
+              assert.ok(await picker.isVisible(), label + ': adding more is available');
+              assert.equal(await drop.locator('.drop-title').isVisible(), false, label + ': no prompt after load');
+              await page.locator('#clearFontsButton').click();
+              assert.equal(await page.locator('#fontDropStatus').isVisible(), false, label + ': empty state restored');
+              await page.locator('#appToastAction').click();
+              assert.equal(await page.locator('#fontDropReady').textContent(), '1 / 1', label + ': undo restores compact state');
+            }
             await page.locator('#helpButton').click();
             const body = page.locator('#helpDialog .dialog-body');
             assert.ok(await body.evaluate(el => el.lastElementChild.matches('details.build-details')), label);
@@ -85,6 +105,12 @@ async function main() {
             await page.locator('#helpButton').click();
             await page.mouse.click(2, 1);
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
+            if (width === 320) {
+              await page.locator('[data-mobile-key="characters"]').click();
+              assert.equal(await page.locator('[data-i18n="sourceDropTitle"]').isVisible(), false, label);
+              assert.ok(await page.locator('#selectSourcesButton').isVisible(), label);
+              await page.locator('[data-mobile-key="fonts"]').click();
+            }
             // Exercise embedded WASM and export after Help closes, using only the
             // repository's original synthetic rectangle-glyph font fixture.
             if (language === 'en' && width === 1360 && file.startsWith('dist/')) {

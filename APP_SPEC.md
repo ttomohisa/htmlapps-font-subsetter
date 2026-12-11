@@ -175,7 +175,7 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 - The header language button shows the target language: `EN` in Japanese and `JA` in English. Its accessible name and matching tooltip are `英語に切り替え` / `Switch to Japanese`.
 - No version badge in the header. Keep an accessible page heading, with a short visible lead. Show the local-processing shield only above the 600 px phone breakpoint.
 - Desktop: workflow sections visible on one page.
-- Smartphone: Fonts / Characters / Output bottom navigation.
+- Smartphone: Fonts / Characters / Output bottom navigation. The font picker omits drag-and-drop copy on phones. It remains a drop target and, after files are added, becomes a compact row showing the checked count and the add button. Clearing all files restores the empty state.
 - Coverage does not rely on color alone; counts and concrete code points are present.
 - Long missing-character lists are scrollable and copyable.
 - Source filenames remain literal text in visible labels, tooltips, and accessible names, including quotes, ampersands, angle brackets, and Unicode.

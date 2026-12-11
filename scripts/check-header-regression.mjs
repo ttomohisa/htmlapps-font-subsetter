@@ -96,3 +96,9 @@ test('header carries no version and the intro keeps only a visible lead', () => 
   assert.match(source, /<h1 [^>]*class="sr-only"[^>]*>/);
   assert.match(source, /<p data-i18n="lead">[^<]+<\/p>/);
 });
+
+test('the font picker retains one real button and no redundant list introduction', () => {
+  assert.match(source, /id="fontDropReady"/);
+  assert.match(source, /id="selectFontsButton" type="button"/);
+  assert.doesNotMatch(source, /data-i18n="fontListBody"/);
+});
