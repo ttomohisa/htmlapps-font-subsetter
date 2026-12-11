@@ -139,6 +139,62 @@ async function waitForBrotli(){
   throw lastError||new Error('Brotli runtime did not initialize');
 }
 
+// W3C WOFF2 table directory: only copy untransformed metadata tables.
+function inspectWoff2(buffer){
+  const bytes=new Uint8Array(buffer),limit=100*1024*1024;
+  if(bytes.length<48||readTag(bytes,0)!=='wOF2'||readU32(bytes,8)!==bytes.length||
+    readTag(bytes,4)==='ttcf'||readU16(bytes,14)!==0)throw new Error('Unsupported WOFF2 header');
+  const count=readU16(bytes,12),packedSize=readU32(bytes,20);
+  if(!count||!packedSize)throw new Error('Empty WOFF2 directory');
+  let pos=48,rawSize=0;
+  function next(){
+    if(pos>=bytes.length)throw new Error('Truncated WOFF2 directory');
+    return bytes[pos++];
+  }
+  function base128(){
+    let value=0;
+    for(let i=0;i<5;i++){
+      const byte=next();
+      if(i===0&&byte===0x80)throw new Error('Invalid WOFF2 UIntBase128');
+      value=value*128+(byte&0x7f);
+      if(value>0xffffffff)break;
+      if(byte<128)return value;
+    }
+    throw new Error('Invalid WOFF2 UIntBase128');
+  }
+  const wanted=new Set(['cmap','name','OS/2','maxp','fvar']),ranges=[],seen=new Set();
+  for(let i=0;i<count;i++){
+    const flags=next(),index=flags&0x3f,version=flags>>6;
+    const tag=index===63?String.fromCharCode(next(),next(),next(),next()):WOFF2_TAGS[index];
+    if(seen.has(tag))throw new Error('Duplicate WOFF2 table');
+    seen.add(tag);
+    const outline=tag==='glyf'||tag==='loca';
+    const plain=version===(outline?3:0);
+    if(!plain&&!(outline&&version===0)&&!(tag==='hmtx'&&version===1))throw new Error('Unsupported WOFF2 transform');
+    const original=base128(),length=plain?original:base128();
+    if(!plain&&tag==='loca'&&length!==0)throw new Error('Invalid WOFF2 loca transform');
+    if(plain&&wanted.has(tag))ranges.push({tag,offset:rawSize,length});
+    rawSize+=length;
+    if(rawSize>limit)throw new Error('WOFF2 inspection exceeds 100 MiB');
+  }
+  if(pos+packedSize>bytes.length||!rawSize)throw new Error('Invalid WOFF2 compressed range');
+  // Passing the exact bounded output length prevents the decoder from allocating using stream claims.
+  const raw=BK_BROTLI_DECOMPRESS(bytes.subarray(pos,pos+packedSize),rawSize);
+  if(raw.length!==rawSize)throw new Error('WOFF2 table length mismatch');
+  return ranges.map(({tag,offset,length})=>[tag,raw.slice(offset,offset+length)]);
+}
+
+function subsetCmap(bytes){
+  for(let i=0;i<readU16(bytes,4);i++){
+    const p=12+16*i;
+    if(readTag(bytes,p)==='cmap'){
+      const offset=readU32(bytes,p+8);
+      return bytes.slice(offset,offset+readU32(bytes,p+12));
+    }
+  }
+  return new Uint8Array();
+}
+
 async function processSubset(fontBuffer,text,hbWasmBuffer){
   const started=performance.now();
   await initHarfBuzz(hbWasmBuffer);
@@ -147,17 +203,25 @@ async function processSubset(fontBuffer,text,hbWasmBuffer){
   const subsetMs=performance.now()-started;
   const woffStart=performance.now();
   const woff2=encodeWoff2(subset.bytes,9);
-  return{woff2,subsetSize:subset.bytes.length,codepointCount:subset.codepoints.length,subsetMs,woff2Ms:performance.now()-woffStart,totalMs:performance.now()-started};
+  return{woff2,cmap:subsetCmap(subset.bytes),subsetSize:subset.bytes.length,codepointCount:subset.codepoints.length,subsetMs,woff2Ms:performance.now()-woffStart,totalMs:performance.now()-started};
 }
 
 if(typeof self!=='undefined'&&typeof self.postMessage==='function'){
   self.onmessage=async event=>{
-    const msg=event.data||{};if(msg.type!=='subset')return;
+    const msg=event.data||{};
+    if(msg.type==='inspect-woff2'){
+      try{
+        const tables=inspectWoff2(msg.buffer);
+        self.postMessage({type:'woff2-tables',tables},tables.map(([,table])=>table.buffer));
+      }catch(error){self.postMessage({type:'woff2-error',message:String(error)})}
+      return;
+    }
+    if(msg.type!=='subset')return;
     try{
       self.postMessage({type:'progress',stage:'subset',value:.18});
       const result=await processSubset(msg.fontBuffer,msg.text,msg.hbWasmBuffer);
       self.postMessage({type:'progress',stage:'verify',value:.92});
-      self.postMessage({type:'result',requestId:msg.requestId,buffer:result.woff2.buffer,stats:{subsetSize:result.subsetSize,codepointCount:result.codepointCount,subsetMs:result.subsetMs,woff2Ms:result.woff2Ms,totalMs:result.totalMs}},[result.woff2.buffer]);
+      self.postMessage({type:'result',requestId:msg.requestId,buffer:result.woff2.buffer,cmap:result.cmap.buffer,stats:{subsetSize:result.subsetSize,codepointCount:result.codepointCount,subsetMs:result.subsetMs,woff2Ms:result.woff2Ms,totalMs:result.totalMs}},[result.woff2.buffer,result.cmap.buffer]);
     }catch(error){self.postMessage({type:'error',requestId:msg.requestId,message:error instanceof Error?error.message:String(error)})}
   };
 }

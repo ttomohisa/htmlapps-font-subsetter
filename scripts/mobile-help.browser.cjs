@@ -10,7 +10,7 @@ const buildSelector = 'details.build-details';
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
   fs.mkdirSync(results, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {});
   try {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'font-subsetter.html']) {
       for (const language of ['ja', 'en']) {
@@ -153,4 +153,4 @@ async function main() {
     await browser.close();
   }
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().then(require('../tests/release_workflow_guidance.cjs')).catch(error => { console.error(error); process.exitCode = 1; });

@@ -65,6 +65,8 @@ While Help or a confirmation is open, background page scrolling is paused. On sh
 7. Select a successful output to compare the original font with the generated WOFF2.
 8. Save individual WOFF2 files, copy the generated CSS, or download `font-subset.zip`.
 
+If Create is unavailable, look next to the button for the reason and a shortcut to the relevant field. The comparison marks sample characters that are not included in the generated font.
+
 ### Character sources and presets
 
 Supported source files are TXT, MD, CSV, JSON, YAML/YML, HTML/HTM, CSS, JS/MJS, TS, XML, and SVG. UTF-8, UTF-8 BOM, UTF-16LE BOM, and UTF-16BE BOM are supported. Shift_JIS is not auto-detected.
@@ -181,7 +183,7 @@ The GitHub Pages version still requires the initial HTML request. After the page
 ## Limitations
 
 - TTF / OTF are the supported generation sources in v1.0.1. WOFF can be inspected but is not used as a generation source.
-- WOFF2 input is accepted for file inspection, but its internal tables are not decoded by the app yet, so `cmap` coverage and `fsType` are shown as unavailable for WOFF2 input.
+- Inspect character coverage and available font metadata in WOFF2 files. Collections and WOFF2 font data exceeding 100 MiB after decompression are not supported.
 - TTC / OTC face selection is not supported.
 - Shift_JIS source files are not auto-detected.
 - Missing characters do not block generation; they simply cannot appear in that font's output.

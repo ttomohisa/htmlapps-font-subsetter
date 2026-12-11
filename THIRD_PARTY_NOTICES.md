@@ -18,15 +18,15 @@ The vendored WASM is used only for layout-aware font subsetting.
 - Package: `brotli@1.3.3`
 - Upstream: `devongovett/brotli.js`
 - File: `vendor/brotli-worker-bundle.js`
-- SHA-256: `cfe3ce495f74389468eb2a2d68eda23def9b9806804e16a84266878ac418ab05`
+- SHA-256: `6ce4826500bcc1f18801d6d609e25f8dba45e3ccf6fc1504158fa5325047f25b`
 - License: MIT
 
-The local bundle includes the package's `base64-js` dependency (`base64-js@1.5.1`, MIT). Font Subsetter patches the wrapper so the encoder receives the full allocated output buffer size and removes two legacy `eval(...)` fallbacks that are not needed in the Worker runtime. The compression algorithm itself is otherwise vendored from the package.
+The local bundle includes the package's `base64-js` dependency (`base64-js@1.5.1`, MIT). Font Subsetter patches the wrapper so the encoder receives the full allocated output buffer size and removes two legacy `eval(...)` fallbacks that are not needed in the Worker runtime. The wrapper also exposes the existing Brotli decoder for bounded WOFF2 metadata inspection. The codec itself is vendored from the same package.
 
 ## Browser Kitty subset worker core
 
 - File: `vendor/subset-worker-core.js`
-- SHA-256: `b0d1812524e3dbfecf06ec859396fb2be091ca4ba237deec9ac9513f45e3e11e`
+- SHA-256: `2db7ceab81fac45eafdd932dbf56170d67ce660593396fbbdc9465c0bf190b0e`
 
 This file is application code that connects HarfBuzz output to WOFF2 packaging and Brotli compression.
 

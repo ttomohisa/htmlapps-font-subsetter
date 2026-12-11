@@ -4,6 +4,11 @@ All notable changes to Font Subsetter / フォント軽量化 are documented her
 
 ## Unreleased
 
+### Added
+- Explain unavailable creation actions and link to the relevant section.
+- List sample characters missing from the generated font in the comparison pane.
+- Inspect character coverage in WOFF2 files without enabling re-subsetting.
+
 ### Changed
 - Collapse the font picker after files are added, showing the checked count. Use a downward arrow, omit drag instructions on phones, and simplify frames inside the font list.
 - Remove the header version and large intro title. Show a shorter lead and hide the local-processing badge on phones.

@@ -45,7 +45,7 @@ v1.0.0 is the stable release of the complete workflow built through v0.9.0. It k
 - Variable Fonts remain variable during subsetting; regression coverage includes CFF2 plus `fvar`/variation tables.
 - Runtime CSP retains `connect-src 'none'`; no user font/text/source data is uploaded.
 
-Generation intentionally supports **TTF / OTF source fonts only** in v1.0.0. WOFF can be inspected but is not a generation source. WOFF2 is accepted as an input file but its internal tables are not decoded yet, so coverage and `fsType` are unavailable for WOFF2 input.
+Generation accepts **TTF / OTF source fonts only**. WOFF and single-font WOFF2 support coverage and metadata inspection, not generation. WOFF2 inspection reads untransformed metadata tables from the locally decoded Brotli font data; it does not restore outline tables or accept collections. A dedicated worker is terminated after completion, failure, or a 15-second timeout; decoded font data is capped at 100 MiB. Unsupported and corrupt input does not count as covered.
 
 ## 4. Character preset behavior
 
@@ -80,7 +80,7 @@ The UI may cap the number of rendered missing-character chips for performance, b
 
 - **Copy coverage report / 文字対応レポートをコピー** explicitly copies a fresh plain-text snapshot of the current direct text, presets, ready sources, and loaded fonts.
 - Include the requested code-point count, each font's quoted filename and status, supported/missing counts, and at most the first **500 missing Unicode labels per font**, in existing first-occurrence order. Keep full counts and explicitly identify truncation; do not include a raw character dump.
-- WOFF2/unreadable cmap coverage remains **unknown**; font load errors are **failed**, with unknown supported/missing counts. Do not interpret unavailable coverage as zero missing or fully supported.
+- Unavailable or unreadable cmap coverage remains **unknown**; font load errors are **failed**, with unknown supported/missing counts. Do not interpret unavailable coverage as zero missing or fully supported.
 - Disable the action with no fonts, no requested code points, while any font/source is being inspected, and while that clipboard write is pending. Repeated clicks recompute the snapshot; copying must not invalidate results, change input/selection, or start generation.
 - Quote filenames and escape control characters, line separators, and bidi controls so a filename cannot introduce report fields. Include no font bytes, source contents, full paths, license text, storage, or ZIP entry.
 - The report describes cmap code-point coverage, not shaping, grapheme support, or licensing. Keep combining marks, variation selectors, supplementary characters, and whitespace code points unchanged.
@@ -181,7 +181,8 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 - Source filenames remain literal text in visible labels, tooltips, and accessible names, including quotes, ampersands, angle brackets, and Unicode.
 - Long license text is collapsed by default.
 - Result preview stacks vertically on small screens and never forces horizontal scrolling.
-- Preview controls state clearly that browser fallback may appear for characters not included in the generated WOFF2.
+- Show an inline reason when creation is blocked and a keyboard-accessible shortcut to the relevant mobile tab or desktop control when useful. Hide the reason when creation is available.
+- The generated comparison pane lists distinct visible sample characters missing from the actual subset cmap (up to 16, with remaining count). The live preview may still use font fallback. Changing the sample does not change the export.
 - Drag & Drop always has a file-picker equivalent.
 - Removal is reversible with Undo.
 - Visible focus, keyboard access, adequate tap targets, `aria-live`, and reduced-motion handling are required.

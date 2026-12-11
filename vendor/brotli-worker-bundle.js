@@ -1,4 +1,4 @@
-/* Browser Kitty vendored Brotli compressor bundle. Runtime network: none. */
+/* Browser Kitty vendored Brotli codec bundle. Runtime network: none. */
 (function(global){
 'use strict';
 const __mods=Object.create(null),__cache=Object.create(null);
@@ -2131,5 +2131,6 @@ function fromByteArray (uint8) {
 __mods['/stub/fs.js']=function(require,module,exports){module.exports={};};
 __mods['/stub/path.js']=function(require,module,exports){module.exports={};};
 function __req(id){if(__cache[id])return __cache[id].exports;const fn=__mods[id];if(!fn)throw new Error('Missing bundled module: '+id);const module={exports:{}};__cache[id]=module;fn(__req,module,module.exports);return module.exports;}
-global.BK_BROTLI_COMPRESS=__req('/brotli/compress.js');
+global.BK_BROTLI_COMPRESS=(input,options)=>__req('/brotli/compress.js')(input,options);
+global.BK_BROTLI_DECOMPRESS=__req('/brotli/decompress.js');
 })(typeof self!=='undefined'?self:globalThis);
