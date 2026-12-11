@@ -65,7 +65,20 @@ async function verifyWorkflowGuidance(){
         const download=await downloadPromise;
         const bytes=await fs.readFile(await download.path());
         await show('fonts');
-        await setFont({name:'exported.woff2',mimeType:'font/woff2',buffer:bytes}); await ready('3 / 3');
+        await page.evaluate(()=>{
+          const read=File.prototype.arrayBuffer;
+          File.prototype.arrayBuffer=function(){
+            if(this.name!=='exported.woff2')return read.call(this);
+            return new Promise(resolve=>{window.resumeFontRead=()=>resolve(read.call(this));});
+          };
+        });
+        await setFont({name:'exported.woff2',mimeType:'font/woff2',buffer:bytes});
+        await page.waitForFunction(()=>typeof window.resumeFontRead==='function');
+        await show('output');
+        assert(await page.locator('#generationResult').isHidden(),'Discard the previous download as soon as a new font starts loading');
+        assert(await output.isDisabled(),'Wait for inspection before allowing a new export');
+        await page.evaluate(()=>{window.resumeFontRead();delete window.resumeFontRead;});
+        await ready('3 / 3');
         await show('characters'); await page.locator('#subsetText').fill('A髙');
         const exported=page.locator('#coverageList article').filter({hasText:'exported.woff2'});
         assert.match(await exported.innerText(),/1 \/ 2/);

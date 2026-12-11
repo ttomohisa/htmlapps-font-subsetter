@@ -16,7 +16,9 @@ This file is the product contract for Browser Kitty's Font Subsetter.
 
 The finished app must let a user add local fonts, collect characters, inspect missing characters, create WOFF2 subsets, preview the result, and export web-ready assets without uploading the font or source text.
 
-## 3. Current implementation scope — v1.0.3
+## 3. Current implementation scope — v1.0.4
+
+v1.0.4 adds inline output guidance, previews missing characters from the generated font, and reads metadata and coverage from WOFF2. The release includes the header and Help cleanup, the compact picker, and the two standalone builds.
 
 v1.0.3 locks background document scrolling while a native Help or confirmation dialog is modal. On short screens, confirmation messages and actions scroll inside a viewport-bounded dialog while its header stays reachable; the existing Help allocation remains unchanged.
 
@@ -216,11 +218,12 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 - **v1.0.0 — Stable Release:** final regression, public README, release metadata, screenshots, and publication-ready standalone artifacts.
 
 - **v1.0.2 — Header consistency:** EN / JA action targets, localized accessible names and tooltips, and canonical version display.
-- **v1.0.3 — Modal scrolling:** lock the background while a native modal is open and keep confirmation actions reachable on short screens. **Current.**
+- **v1.0.3 — Modal scrolling:** lock the background while a native modal is open and keep confirmation actions reachable on short screens.
+- **v1.0.4 — Font inspection and output guidance:** inline blockers, subset coverage in comparison, WOFF2 input inspection, automated release. **Current.**
 
-## 14. v1.0.3 acceptance criteria
+## 14. v1.0.4 acceptance criteria
 
-- App/config/help/build-manifest version metadata is `1.0.3` consistently.
+- App/config/help/build-manifest version metadata is `1.0.4` consistently.
 - The primary TTF/OTF workflow passes automated Chromium smoke coverage from input through WOFF2 generation, browser `FontFace` reload, CSS generation, and Webfont Package ZIP export.
 - Empty/error states, source-decoding failures, Restricted / No Subsetting / Bitmap Only paths, stale-result cancellation, and large-font handling retain the v0.9.0 behavior.
 - Desktop and 360–390 px mobile layouts have no horizontal scrolling or overlapping fixed UI.
@@ -234,7 +237,8 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 - The supplied Font Subsetter SVG remains the exact canonical source for both favicon and header icon.
 - `dist/index.self-extract.html` restores the readable HTML byte-for-byte.
 - README / README.ja follow the Browser Kitty public repository format used by `html-pdf-organizer`, with live demo, quick start, usage, Pages, build, privacy, limitations, dependencies, contributing, and license sections.
-- README, changelog, screenshots, help copy, app config, test fixtures, and generated manifests describe v1.0.3 accurately.
+- README, changelog, screenshots, help copy, app config, test fixtures, and generated manifests describe v1.0.4 accurately.
+- A verified main push with a new version packages both standalone HTML files, a distribution ZIP, and SHA-256 checksums and creates the matching Git tag and GitHub Release. A PR build never publishes a release.
 - Firefox / WebKit / Safari and direct `file://` execution remain manual environment checks when the current CI/runtime does not provide those browser binaries or permits local-file navigation; do not claim them as automated verification.
 
 ## v1.0.2 icon consistency

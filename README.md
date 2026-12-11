@@ -38,7 +38,7 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-font-subsetter/). No i
 
 ### Use the downloaded single HTML
 
-1. Download [`dist/index.html`](https://github.com/ttomohisa/htmlapps-font-subsetter/blob/main/dist/index.html).
+1. Download the standalone HTML from the [latest GitHub Release](https://github.com/ttomohisa/htmlapps-font-subsetter/releases/latest). The ZIP contains both HTML variants and documentation.
 2. Open it in a current Chromium-based browser, Firefox, or Safari.
 3. Add your fonts and source text/files. Everything is processed in the page.
 
@@ -110,7 +110,7 @@ The repository includes a workflow that builds the fully embedded HTML and deplo
 3. Push to `main`, or manually run **Deploy standalone app to GitHub Pages** from the Actions tab.
 4. After a successful deployment, the app is available at `https://ttomohisa.github.io/htmlapps-font-subsetter/`.
 
-Each push to `main` rebuilds the standalone HTML, verifies repository/build constraints, uploads the release artifacts, and publishes `dist/` when GitHub Pages is enabled.
+Each push to `main` builds and verifies both standalone HTML files. After verification, a new version from `app.config.json` is tagged and published to GitHub Releases with both HTML files, the distribution ZIP and SHA-256 checksums. An existing release is left untouched. Pages publishes `dist/` when enabled. PR previews do not create tags or releases.
 
 ## Development and build layout
 

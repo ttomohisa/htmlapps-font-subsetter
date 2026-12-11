@@ -38,7 +38,7 @@ GitHub Pagesから最初のHTMLを読み込んだ後、フォント情報の確�
 
 ### 単一HTMLをダウンロードして使う
 
-1. [`dist/index.html`](https://github.com/ttomohisa/htmlapps-font-subsetter/blob/main/dist/index.html) をダウンロードします。
+1. [最新のGitHub Release](https://github.com/ttomohisa/htmlapps-font-subsetter/releases/latest)から単一HTMLをダウンロードします。ZIPには通常版・自己展開版とドキュメントが入っています。
 2. 最新のChromium系ブラウザ、Firefox、Safariで開きます。
 3. フォントや文章・ソースファイルを追加します。処理はページ内で行われます。
 
@@ -110,7 +110,7 @@ font-subset.zip
 3. `main` ブランチへプッシュするか、Actions画面から **Deploy standalone app to GitHub Pages** を手動実行します。
 4. ビルド成功後、`https://ttomohisa.github.io/htmlapps-font-subsetter/` で利用できます。
 
-`main` へのプッシュ時に、単一HTMLの再ビルド、リポジトリ/成果物検証、リリース成果物のアップロードを行い、GitHub Pagesが有効なら `dist/` を公開します。
+`main` に反映すると、通常版と自己展開版をビルド・検証します。検証が通り、`app.config.json` が未公開のバージョンなら、タグとGitHub Releaseを作成し、HTML 2種・配布ZIP・SHA-256チェックサムを公開します。既存のReleaseは変更しません。GitHub Pagesが有効なら `dist/` も公開します。PRのプレビューではタグやReleaseは作りません。
 
 ## 開発とビルド
 

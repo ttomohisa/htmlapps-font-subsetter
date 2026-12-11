@@ -25,6 +25,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
       - name: Validate PowerShell syntax and encoding
         shell: powershell
         run: .\scripts\check-powershell-syntax.ps1
@@ -83,6 +88,7 @@ jobs:
             dist/index.self-extract.html
             dist/dependency-manifest.json
             dist/self-extract-manifest.json
+            dist/build-size-report.json
             dist/.nojekyll
           if-no-files-found: error
           retention-days: 14
@@ -99,3 +105,55 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  release:
+    name: Publish verified version and tag
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Checkout verified main commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download verified standalone artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: standalone-html-${{ github.sha }}
+          path: release-artifacts
+
+      - name: Create tag and GitHub Release for a new version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./app.config.json').version")"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          tag="v$version"
+          remote_tag="$(git ls-remote --tags origin "refs/tags/$tag")"
+          if [[ -n "$remote_tag" ]]; then
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null; then
+              echo "GitHub Release $tag already exists. No changes made."
+              exit 0
+            fi
+            echo "Tag $tag exists without a verifiable release. Refusing to reuse it automatically." >&2
+            exit 1
+          fi
+          bash scripts/package-release.sh release-artifacts prepared-release "$GITHUB_SHA"
+          stem="htmlapps-font-subsetter-$tag"
+          gh release create "$tag" \
+            "prepared-release/$stem.html" \
+            "prepared-release/$stem.self-extract.html" \
+            "prepared-release/$stem.zip" \
+            prepared-release/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Font Subsetter $tag" \
+            --generate-notes

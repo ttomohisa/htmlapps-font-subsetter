@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Font Subsetter v1.0.0 embeds third-party runtime code into the generated standalone HTML. These components run locally in the browser and are not fetched at runtime.
+Font Subsetter embeds third-party runtime code into the generated standalone HTML. These components run locally in the browser and are not fetched at runtime.
 
 ## harfbuzzjs / HarfBuzz
 
