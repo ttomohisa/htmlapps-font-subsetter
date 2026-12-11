@@ -171,7 +171,7 @@ test('build disclosure is the final Help content, not main-page content', () => 
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.doesNotMatch(main, /class="build-details"/);
   assert.match(help, /<details class="build-details">[\s\S]*?<\/details>\s*(?:<!-- APP:HELP:END -->\s*)?<\/div>\s*$/);
-  for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
+  for (const id of ['buildVersion', 'builtAt', 'appLicenseText', 'footerVersion', 'thirdPartyNoticesLink']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
 });
 
 test('keyboard activation of Help descendants never dismisses the dialog', () => {

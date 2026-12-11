@@ -2,10 +2,24 @@
 
 All notable changes to Font Subsetter / フォント軽量化 are documented here.
 
-## Unreleased
+## [1.0.4] - 2026-12-11
+
+### Added
+- Explain unavailable creation actions and link to the relevant section.
+- List sample characters missing from the generated font in the comparison pane.
+- Inspect character coverage in WOFF2 files without enabling re-subsetting.
 
 ### Changed
-- Move the existing build disclosure to the end of Help while preserving smartphone footer hiding, functional bottom navigation, and native keyboard disclosure activation.
+- Collapse the font picker after files are added, showing the checked count. Use a downward arrow, omit drag instructions on phones, and simplify frames inside the font list.
+- Remove the header version and large intro title. Show a shorter lead and hide the local-processing badge on phones.
+- Show version, UTC build time, and license information in the final Help disclosure. Align the desktop footer with Large Print Tiler while retaining mobile navigation.
+
+### Fixed
+- Clear a previous export immediately when a new font starts loading and wait for the font check before creating another.
+- Link to downloadable release files and package the offline instructions, screenshots, and license files with the app.
+
+### Release
+- On a push to main, create the version tag and GitHub Release only after the standalone build and repository checks succeed.
 
 ## [1.0.3] - 2026-10-11
 
@@ -18,25 +32,25 @@ All notable changes to Font Subsetter / フォント軽量化 are documented her
 - Add wrapper-aware CSS contracts and real-handler regressions for confirmation results, dismissal, focus restoration, and reopening; wire them into the canonical repository check for source and both generated HTML variants alongside existing coverage, header, and icon tests.
 - Source-level checks do not replace native-browser wheel, focus, and short-viewport reachability verification.
 
-## [1.0.2] - 2026-10-09
+### Additional changes shipped in 1.0.3
 
-### Fixed
-- Normalize the canonical app icon to `#16624f` with exact 25% background corner radii, preserving existing artwork and padding.
-- Keep the app header, favicon, and generated standalone variants synchronized.
-
-## [Unreleased]
-
-### Added
+#### Added
 - Add an explicit bilingual Copy coverage report action with fresh per-font counts, unknown/failed states, safe quoted filenames, and up to 500 missing Unicode labels per font with explicit truncation. No font bytes/source text, automatic copying, persistence, or ZIP additions.
 - Add source/standalone regression tests and deterministic synthetic format-12 fonts for coverage, Unicode order, report bounds, state changes, and clipboard failure handling.
 
-### Fixed
+#### Fixed
 - Treat format-12 mappings to glyph 0 (`.notdef`) as missing in coverage, CSS unicode-range, and manifest counts while keeping later nonzero mappings in the same group.
 - Report clipboard failure truthfully when the fallback copy operation is unavailable, denied, or returns false; restore focus after fallback copying.
 - Permit embedded WASM in the self-extract loader CSP so local font generation/export works; retain `connect-src 'none'` and disallow general `unsafe-eval`.
 - Add a real two-font generation/export regression for both local HTML variants, including browser reload of downloaded WOFF2 bytes.
 - Escape source filenames in output checkbox accessible labels so quotes and markup characters remain literal without changing legitimate filenames.
 - Add a browser regression for punctuation filenames across both standalone variants, languages, and desktop/mobile output selection.
+
+## [1.0.2] - 2026-10-09
+
+### Fixed
+- Normalize the canonical app icon to `#16624f` with exact 25% background corner radii, preserving existing artwork and padding.
+- Keep the app header, favicon, and generated standalone variants synchronized.
 
 ## [1.0.1] - 2026-10-06
 

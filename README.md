@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, font inspection, charact
 
 ## Features
 
-The header language button shows its target (`EN` / `JA`) with a localized accessible name and tooltip. The version is displayed as `v1.0.1`, and the privacy badge reads “Fully local processing”.
+The header language button shows its target (`EN` / `JA`) with a localized accessible name and tooltip. The version is shown in Help → About this app and in the desktop footer. The footer and “Fully local processing” badge are hidden at 600 px and below. About this app includes the UTC build time and license information.
 
 - **Collect the characters your site really uses** — Enter text directly, select Japanese presets, or add local TXT / MD / CSV / JSON / YAML / HTML / CSS / JS / TS / XML / SVG files.
 - **See missing characters before export** — Coverage is checked from each font's `cmap`, with concrete missing characters and Unicode code points instead of relying on browser fallback rendering.
@@ -38,7 +38,7 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-font-subsetter/). No i
 
 ### Use the downloaded single HTML
 
-1. Download [`dist/index.html`](https://github.com/ttomohisa/htmlapps-font-subsetter/blob/main/dist/index.html).
+1. Download the standalone HTML from the [latest GitHub Release](https://github.com/ttomohisa/htmlapps-font-subsetter/releases/latest). The ZIP contains both HTML variants and documentation.
 2. Open it in a current Chromium-based browser, Firefox, or Safari.
 3. Add your fonts and source text/files. Everything is processed in the page.
 
@@ -64,6 +64,8 @@ While Help or a confirmation is open, background page scrolling is paused. On sh
 6. Generate the selected fonts. Processing runs one font at a time so one failure does not prevent later selected fonts from being attempted.
 7. Select a successful output to compare the original font with the generated WOFF2.
 8. Save individual WOFF2 files, copy the generated CSS, or download `font-subset.zip`.
+
+If Create is unavailable, look next to the button for the reason and a shortcut to the relevant field. The comparison marks sample characters that are not included in the generated font.
 
 ### Character sources and presets
 
@@ -108,7 +110,7 @@ The repository includes a workflow that builds the fully embedded HTML and deplo
 3. Push to `main`, or manually run **Deploy standalone app to GitHub Pages** from the Actions tab.
 4. After a successful deployment, the app is available at `https://ttomohisa.github.io/htmlapps-font-subsetter/`.
 
-Each push to `main` rebuilds the standalone HTML, verifies repository/build constraints, uploads the release artifacts, and publishes `dist/` when GitHub Pages is enabled.
+Each push to `main` builds and verifies both standalone HTML files. After verification, a new version from `app.config.json` is tagged and published to GitHub Releases with both HTML files, the distribution ZIP and SHA-256 checksums. An existing release is left untouched. Pages publishes `dist/` when enabled. PR previews do not create tags or releases.
 
 ## Development and build layout
 
@@ -181,7 +183,7 @@ The GitHub Pages version still requires the initial HTML request. After the page
 ## Limitations
 
 - TTF / OTF are the supported generation sources in v1.0.1. WOFF can be inspected but is not used as a generation source.
-- WOFF2 input is accepted for file inspection, but its internal tables are not decoded by the app yet, so `cmap` coverage and `fsType` are shown as unavailable for WOFF2 input.
+- Inspect character coverage and available font metadata in WOFF2 files. Collections and WOFF2 font data exceeding 100 MiB after decompression are not supported.
 - TTC / OTC face selection is not supported.
 - Shift_JIS source files are not auto-detected.
 - Missing characters do not block generation; they simply cannot appear in that font's output.

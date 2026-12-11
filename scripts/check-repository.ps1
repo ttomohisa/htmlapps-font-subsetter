@@ -268,6 +268,8 @@ try {
     & node (Join-Path $Root "scripts/check-header-regression.mjs") $htmlPath
     if ($LASTEXITCODE -ne 0) { throw "Header regression tests failed: $relative" }
   }
+  & node --test (Join-Path $Root "tests/woff2-inspection.test.cjs")
+  if ($LASTEXITCODE -ne 0) { throw "WOFF2 inspection regression tests failed." }
   & node --test (Join-Path $Root "tests/icon-brand.test.mjs")
   if ($LASTEXITCODE -ne 0) { throw "Canonical icon regression tests failed." }
 } finally {

@@ -16,7 +16,9 @@ This file is the product contract for Browser Kitty's Font Subsetter.
 
 The finished app must let a user add local fonts, collect characters, inspect missing characters, create WOFF2 subsets, preview the result, and export web-ready assets without uploading the font or source text.
 
-## 3. Current implementation scope — v1.0.3
+## 3. Current implementation scope — v1.0.4
+
+v1.0.4 adds inline output guidance, previews missing characters from the generated font, and reads metadata and coverage from WOFF2. The release includes the header and Help cleanup, the compact picker, and the two standalone builds.
 
 v1.0.3 locks background document scrolling while a native Help or confirmation dialog is modal. On short screens, confirmation messages and actions scroll inside a viewport-bounded dialog while its header stays reachable; the existing Help allocation remains unchanged.
 
@@ -45,7 +47,7 @@ v1.0.0 is the stable release of the complete workflow built through v0.9.0. It k
 - Variable Fonts remain variable during subsetting; regression coverage includes CFF2 plus `fvar`/variation tables.
 - Runtime CSP retains `connect-src 'none'`; no user font/text/source data is uploaded.
 
-Generation intentionally supports **TTF / OTF source fonts only** in v1.0.0. WOFF can be inspected but is not a generation source. WOFF2 is accepted as an input file but its internal tables are not decoded yet, so coverage and `fsType` are unavailable for WOFF2 input.
+Generation accepts **TTF / OTF source fonts only**. WOFF and single-font WOFF2 support coverage and metadata inspection, not generation. WOFF2 inspection reads untransformed metadata tables from the locally decoded Brotli font data; it does not restore outline tables or accept collections. A dedicated worker is terminated after completion, failure, or a 15-second timeout; decoded font data is capped at 100 MiB. Unsupported and corrupt input does not count as covered.
 
 ## 4. Character preset behavior
 
@@ -80,7 +82,7 @@ The UI may cap the number of rendered missing-character chips for performance, b
 
 - **Copy coverage report / 文字対応レポートをコピー** explicitly copies a fresh plain-text snapshot of the current direct text, presets, ready sources, and loaded fonts.
 - Include the requested code-point count, each font's quoted filename and status, supported/missing counts, and at most the first **500 missing Unicode labels per font**, in existing first-occurrence order. Keep full counts and explicitly identify truncation; do not include a raw character dump.
-- WOFF2/unreadable cmap coverage remains **unknown**; font load errors are **failed**, with unknown supported/missing counts. Do not interpret unavailable coverage as zero missing or fully supported.
+- Unavailable or unreadable cmap coverage remains **unknown**; font load errors are **failed**, with unknown supported/missing counts. Do not interpret unavailable coverage as zero missing or fully supported.
 - Disable the action with no fonts, no requested code points, while any font/source is being inspected, and while that clipboard write is pending. Repeated clicks recompute the snapshot; copying must not invalidate results, change input/selection, or start generation.
 - Quote filenames and escape control characters, line separators, and bidi controls so a filename cannot introduce report fields. Include no font bytes, source contents, full paths, license text, storage, or ZIP entry.
 - The report describes cmap code-point coverage, not shaping, grapheme support, or licensing. Keep combining marks, variation selectors, supplementary characters, and whitespace code points unchanged.
@@ -173,15 +175,16 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 
 - Japanese / English in one HTML file.
 - The header language button shows the target language: `EN` in Japanese and `JA` in English. Its accessible name and matching tooltip are `英語に切り替え` / `Switch to Japanese`.
-- The header version is `v` followed by the numeric `app.config.json` version (`vx.x.x`). Preserve existing responsive visibility and the `完全ローカル処理` / `Fully local processing` badge.
+- No version badge in the header. Keep an accessible page heading, with a short visible lead. Show the local-processing shield only above the 600 px phone breakpoint.
 - Desktop: workflow sections visible on one page.
-- Smartphone: Fonts / Characters / Output bottom navigation.
+- Smartphone: Fonts / Characters / Output bottom navigation. The font picker omits drag-and-drop copy on phones. It remains a drop target and, after files are added, becomes a compact row showing the checked count and the add button. Clearing all files restores the empty state.
 - Coverage does not rely on color alone; counts and concrete code points are present.
 - Long missing-character lists are scrollable and copyable.
 - Source filenames remain literal text in visible labels, tooltips, and accessible names, including quotes, ampersands, angle brackets, and Unicode.
 - Long license text is collapsed by default.
 - Result preview stacks vertically on small screens and never forces horizontal scrolling.
-- Preview controls state clearly that browser fallback may appear for characters not included in the generated WOFF2.
+- Show an inline reason when creation is blocked and a keyboard-accessible shortcut to the relevant mobile tab or desktop control when useful. Hide the reason when creation is available.
+- The generated comparison pane lists distinct visible sample characters missing from the actual subset cmap (up to 16, with remaining count). The live preview may still use font fallback. Changing the sample does not change the export.
 - Drag & Drop always has a file-picker equivalent.
 - Removal is reversible with Undo.
 - Visible focus, keyboard access, adequate tap targets, `aria-live`, and reduced-motion handling are required.
@@ -215,11 +218,12 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 - **v1.0.0 — Stable Release:** final regression, public README, release metadata, screenshots, and publication-ready standalone artifacts.
 
 - **v1.0.2 — Header consistency:** EN / JA action targets, localized accessible names and tooltips, and canonical version display.
-- **v1.0.3 — Modal scrolling:** lock the background while a native modal is open and keep confirmation actions reachable on short screens. **Current.**
+- **v1.0.3 — Modal scrolling:** lock the background while a native modal is open and keep confirmation actions reachable on short screens.
+- **v1.0.4 — Font inspection and output guidance:** inline blockers, subset coverage in comparison, WOFF2 input inspection, automated release. **Current.**
 
-## 14. v1.0.3 acceptance criteria
+## 14. v1.0.4 acceptance criteria
 
-- App/config/help/build-manifest version metadata is `1.0.3` consistently.
+- App/config/help/build-manifest version metadata is `1.0.4` consistently.
 - The primary TTF/OTF workflow passes automated Chromium smoke coverage from input through WOFF2 generation, browser `FontFace` reload, CSS generation, and Webfont Package ZIP export.
 - Empty/error states, source-decoding failures, Restricted / No Subsetting / Bitmap Only paths, stale-result cancellation, and large-font handling retain the v0.9.0 behavior.
 - Desktop and 360–390 px mobile layouts have no horizontal scrolling or overlapping fixed UI.
@@ -233,7 +237,8 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 - The supplied Font Subsetter SVG remains the exact canonical source for both favicon and header icon.
 - `dist/index.self-extract.html` restores the readable HTML byte-for-byte.
 - README / README.ja follow the Browser Kitty public repository format used by `html-pdf-organizer`, with live demo, quick start, usage, Pages, build, privacy, limitations, dependencies, contributing, and license sections.
-- README, changelog, screenshots, help copy, app config, test fixtures, and generated manifests describe v1.0.3 accurately.
+- README, changelog, screenshots, help copy, app config, test fixtures, and generated manifests describe v1.0.4 accurately.
+- A verified main push with a new version packages both standalone HTML files, a distribution ZIP, and SHA-256 checksums and creates the matching Git tag and GitHub Release. A PR build never publishes a release.
 - Firefox / WebKit / Safari and direct `file://` execution remain manual environment checks when the current CI/runtime does not provide those browser binaries or permits local-file navigation; do not claim them as automated verification.
 
 ## v1.0.2 icon consistency
@@ -244,4 +249,4 @@ The font-subset operation itself must stay HarfBuzz-based. Coverage parsing must
 
 ## Build information in Help
 
-Keep the original localized build disclosure as the final item in the scrollable Help body, not on the main page. It remains available at desktop and smartphone widths; the informational footer stays hidden at the existing 600px breakpoint. Preserve the functional bottom navigation, keyboard disclosure activation, native dismissal, and reachable final build value on short screens.
+Keep the localized About this app disclosure as the final item in the scrollable Help body, with version, UTC build time, the MIT license, and third-party notices. The desktop footer shows version, MIT License, and a GitHub link. It remains available at desktop and smartphone widths; the informational footer stays hidden at the existing 600px breakpoint. Preserve the functional bottom navigation, keyboard disclosure activation, native dismissal, and reachable final build value on short screens.

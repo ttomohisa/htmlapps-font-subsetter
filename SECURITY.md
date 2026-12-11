@@ -18,9 +18,9 @@ Include:
 
 ## Trust model
 
-The default template is a static browser application with no backend. Its primary protections are:
+Font Subsetter is a static browser application with no backend. Its primary protections are:
 
-- No ordinary runtime CDN/API connection (`connect-src 'none'`). Optional peer-to-peer WebRTC must be explicit in the product specification and must not introduce hidden signaling/STUN/TURN services.
+- No runtime CDN/API connection (`connect-src 'none'`) or peer-to-peer connection.
 - Explicitly pinned and embedded third-party files.
 - Committed `dependencies.lock.json` tarball SHA-256 values verified before embedding.
 - SHA-256 records in the generated dependency manifest.
@@ -35,7 +35,7 @@ If an app uses `components/webrtc-qr-pairing.html`, treat the paired browser as 
 
 ## Input files
 
-Applications created from this template may parse untrusted local files. Implementations should:
+Font Subsetter parses local files, so changes must:
 
 - Treat filenames as untrusted text. Use DOM text/attribute assignment or HTML escaping for display and accessible labels; preserve legitimate characters rather than interpreting names as markup.
 - Validate type, size, and structure before expensive processing.
