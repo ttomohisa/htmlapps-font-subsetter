@@ -167,7 +167,7 @@ test('canonical check gates source and both artifacts without dropping header or
 
 
 test('build disclosure is the final Help content, not main-page content', () => {
-  const help = html.match(/<dialog id="helpDialog">([\s\S]*?)<\/dialog>/)?.[1];
+  const help = html.match(/<dialog id="helpDialog" data-bk-panel="help">([\s\S]*?)<\/dialog>/)?.[1];
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.doesNotMatch(main, /class="build-details"/);
   assert.match(help, /<details class="build-details">[\s\S]*?<\/details>\s*(?:<!-- APP:HELP:END -->\s*)?<\/div>\s*$/);
