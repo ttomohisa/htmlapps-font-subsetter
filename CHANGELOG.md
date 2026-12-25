@@ -2,6 +2,11 @@
 
 All notable changes to Font Subsetter / フォント軽量化 are documented here.
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## [1.0.4] - 2026-12-11
 
 ### Added

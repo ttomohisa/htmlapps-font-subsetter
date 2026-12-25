@@ -170,7 +170,7 @@ test('build disclosure is the final Help content, not main-page content', () => 
   const help = html.match(/<dialog id="helpDialog" data-bk-panel="help">([\s\S]*?)<\/dialog>/)?.[1];
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.doesNotMatch(main, /class="build-details"/);
-  assert.match(help, /<details class="build-details">[\s\S]*?<\/details>\s*(?:<!-- APP:HELP:END -->\s*)?<\/div>\s*$/);
+  assert.match(help, /<details data-bk-about class="build-details">[\s\S]*?<\/details>\s*(?:<!-- APP:HELP:END -->\s*)?<\/div>\s*$/);
   for (const id of ['buildVersion', 'builtAt', 'appLicenseText', 'footerVersion', 'thirdPartyNoticesLink']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
 });
 

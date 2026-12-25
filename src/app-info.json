@@ -1,0 +1,24 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "LICENSE.base64-js.txt",
+      "file": "licenses/bundled/LICENSE.base64-js.txt",
+      "sha256": "ce471b4b8188bf221ecd29bc6585d37d2769b0657521b92459c1284307cc4936"
+    },
+    {
+      "name": "LICENSE.harfbuzz.txt",
+      "file": "licenses/bundled/LICENSE.harfbuzz.txt",
+      "sha256": "2a5451923740f69bfc6fa8c6ed3782a9d94fefba3ea398bb8d2f77db7bc8ebea"
+    },
+    {
+      "name": "LICENSE.harfbuzzjs.txt",
+      "file": "licenses/bundled/LICENSE.harfbuzzjs.txt",
+      "sha256": "8aed0b0e0fc0df3b08f584e93e470ee5c0bc4ca8423f222a75d59055624b7161"
+    }
+  ]
+}
