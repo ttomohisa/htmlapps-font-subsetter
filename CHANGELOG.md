@@ -2,6 +2,10 @@
 
 All notable changes to Font Subsetter / フォント軽量化 are documented here.
 
+## [1.0.5] - 2026-12-26
+
+- Explain unsupported characters, hide save and preview actions when all fonts fail, and keep source file selection on a single tab stop.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
