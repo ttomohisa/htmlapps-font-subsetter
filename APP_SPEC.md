@@ -262,3 +262,7 @@ Keep the localized About this app disclosure as the final item in the scrollable
 ## v1.0.5 — Interaction requirements
 
 Explain unsupported characters, hide save and preview actions when all fonts fail, and keep source file selection on a single tab stop.
+
+## v1.0.6 — Interaction requirements
+
+Show the font count in the header after import. The add and remove buttons stay available on narrow screens and after rotation. English file counts now distinguish one file from multiple files.

@@ -2,6 +2,10 @@
 
 All notable changes to Font Subsetter / フォント軽量化 are documented here.
 
+## [1.0.6] - 2026-12-26
+
+- Show the font count in the header after import. The add and remove buttons stay available on narrow screens and after rotation. English file counts now distinguish one file from multiple files.
+
 ## [1.0.5] - 2026-12-26
 
 - Explain unsupported characters, hide save and preview actions when all fonts fail, and keep source file selection on a single tab stop.

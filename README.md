@@ -226,3 +226,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.0.5
 
 Explain unsupported characters, hide save and preview actions when all fonts fail, and keep source file selection on a single tab stop.
+
+## v1.0.6
+
+Show the font count in the header after import. The add and remove buttons stay available on narrow screens and after rotation. English file counts now distinguish one file from multiple files.
