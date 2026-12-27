@@ -2,6 +2,10 @@
 
 All notable changes to Font Subsetter / フォント軽量化 are documented here.
 
+## [1.0.7] - 2026-12-27
+
+- The file picker now uses the same accessible name as the font selection button.
+
 ## [1.0.6] - 2026-12-26
 
 - Show the font count in the header after import. The add and remove buttons stay available on narrow screens and after rotation. English file counts now distinguish one file from multiple files.

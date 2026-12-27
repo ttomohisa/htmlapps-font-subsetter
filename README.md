@@ -230,3 +230,7 @@ Explain unsupported characters, hide save and preview actions when all fonts fai
 ## v1.0.6
 
 Show the font count in the header after import. The add and remove buttons stay available on narrow screens and after rotation. English file counts now distinguish one file from multiple files.
+
+## v1.0.7
+
+The file picker now uses the same accessible name as the font selection button.
