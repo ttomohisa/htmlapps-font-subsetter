@@ -182,3 +182,12 @@ test('keyboard activation of Help descendants never dismisses the dialog', () =>
   h.$('#helpDialog').emit('click', { clientX: 0, clientY: 0 });
   assert.equal(h.$('#helpDialog').open, false, 'genuine backdrop still closes');
 });
+
+test('narrow screens keep the font and batch action names visible', () => {
+  assert.doesNotMatch(css, /\.list-actions\s+\.button\s+span\s*\{[^}]*display:\s*none/);
+  assert.match(css, /\.list-actions\s*\{[^}]*flex-wrap:\s*wrap/);
+  for (const id of ['addMoreButton', 'clearFontsButton', 'selectAllOutputButton', 'clearOutputSelectionButton']) {
+    const button = html.match(new RegExp('<button[^>]*id="' + id + '"[^>]*>([\\s\\S]*?)</button>'));
+    assert.ok(button && /<span data-i18n="[^"]+">[^<]+<\/span>/.test(button[1]), id);
+  }
+});
