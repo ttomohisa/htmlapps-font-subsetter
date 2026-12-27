@@ -2,6 +2,10 @@
 
 All notable changes to Font Subsetter / フォント軽量化 are documented here.
 
+## [1.0.8] - 2026-12-28
+
+- Keep all four font list and batch selection button labels visible and available to assistive technology on small screens.
+
 ## [1.0.7] - 2026-12-27
 
 - The file picker now uses the same accessible name as the font selection button.

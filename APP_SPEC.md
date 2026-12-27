@@ -270,3 +270,7 @@ Show the font count in the header after import. The add and remove buttons stay 
 ## v1.0.7 — Interaction requirements
 
 The file picker now uses the same accessible name as the font selection button.
+
+## v1.0.8 — Interaction requirements
+
+Keep all four font list and batch selection button labels visible and available to assistive technology on small screens.
